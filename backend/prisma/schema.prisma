@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  TEACHER
+}
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  passwordHash String
+  role         Role          @default(STUDENT)
+  createdAt    DateTime      @default(now())
+  documents    Document[]
+  checkResults CheckResult[]
+}
+
+model Document {
+  id           String        @id @default(uuid())
+  userId       String
+  user         User          @relation(fields: [userId], references: [id])
+  filename     String
+  filePath     String
+  uploadedAt   DateTime      @default(now())
+  checkResults CheckResult[]
+}
+
+model CheckResult {
+  id              String   @id @default(uuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  documentId      String
+  document        Document @relation(fields: [documentId], references: [id])
+  similarityScore Float
+  combinedScore   Float
+  riskLevel       String
+  matchedSections Json
+  createdAt       DateTime @default(now())
+
+  @@index([userId])
+  @@index([documentId])
+}

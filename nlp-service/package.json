@@ -1,0 +1,24 @@
+{
+  "name": "plagiarism-checker-nlp-service",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "setup": "npm run setup --prefix ..",
+    "start:all": "npm start --prefix .."
+  },
+  "dependencies": {
+    "@xenova/transformers": "^2.17.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mammoth": "^1.8.0",
+    "multer": "^1.4.5-lts.1",
+    "pdf-parse": "^1.1.1",
+    "pdfkit": "^0.15.0",
+    "sbd": "^1.0.19",
+    "string-similarity": "^4.0.4"
+  }
+}
