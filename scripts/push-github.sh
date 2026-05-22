@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+#hello
 # Fix GitHub push — must use classic token OR browser login (NOT fine-grained github_pat_)
 set -e
 cd "$(dirname "$0")/.."
